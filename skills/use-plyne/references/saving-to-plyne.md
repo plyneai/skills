@@ -15,6 +15,18 @@ Account evidence uses `entity_type=account` and a returned `entity_id`.
 Source findings have different identity rules; use a source-type definition and
 the described Source contract instead of inventing an Account association.
 
+## Scope and attribution
+
+Directory summarizes the entity. A Sheet organizes membership and independently
+scoped cells. Qualification detail records the evidence used for that decision.
+Do not treat these three views as interchangeable. Saving a manual qualification
+cell preserves the Sheet row's source and workflow outputs.
+
+A research **Source** is a URL-identified subject; a citation/reference URL is
+proof for a finding; row provenance describes where a record or result came
+from. Qualification is an assessment, not a signal or acquisition source.
+Never copy employer signals onto a person to make them available as evidence.
+
 ## Findings
 
 Choose an existing compatible Custom Signal definition when one matches the

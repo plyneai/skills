@@ -29,6 +29,44 @@
 
 ## Qualify against the intended ICP
 
+Start with `plyne.qualification.get_context` for the existing entity. For a
+Sheet cell pass both `sheet_id` and `qualification_definition_id`; otherwise
+omit both. Supply the intended `icp_id` and revision when known. This reads
+saved data without research, evaluation or credit usage. It returns the current
+target decision, reusable definitions and bounded evidence candidates with
+citations and original subjects. An empty list is valid. A truncated list is not
+proof of missing evidence; narrow by definition or use `signals.list`.
+
+Existing managed workflow findings can be selected as evidence; their definitions
+are not offered as editable destinations for new findings.
+
+The returned ICP is the requested profile; `current_result` is the selected
+current decision, not a guarantee that it used that profile. Compare its recorded
+ICP/revision before reusing it.
+
+A qualified personal assessment alone does not make a Directory-ready Lead.
+Verify the current, organization-attributed employer and its qualified Account
+decision under the same ICP revision or proven matching native workflow context.
+Missing/ambiguous employment or missing/mismatched Account assessment means
+Needs review; an applicable unqualified Account means Not qualified. Preserve
+the personal assessment and report the combined readiness separately. Use saved
+context first; do not invent a relationship or start unapproved paid work.
+
+Native Lead Signals workflow decisions remain usable even when written through
+a Sheet. A separately saved manual Sheet answer belongs only to its cell and
+must not be reported as the Directory decision or as a signal. Read back the
+chosen scope's actual decision, score, reasoning and evidence together.
+
+Select evidence for the actual criteria. A company's signal stays on that
+company. To use current employer evidence in a Lead decision, pass the selected
+company `signal_ids` directly to `qualification.save_result`; the backend checks
+the organization-attributed relationship and freezes the selected evidence.
+Do not call `signals.link` just to make qualification succeed. That operation is
+for an intentional durable association. If the employer relationship is missing
+or ambiguous, resolve it rather than guessing or copying the company finding
+onto the person. A decision's evidence is not a new personal signal.
+
+
 1. Read `plyne.icps.list` and `plyne.icps.get`; resolve the intended saved ICP,
    exact revision and criteria. Do not pick the first profile or invent criteria.
    If no suitable ICP exists, propose its name, target entity and concrete fit
@@ -60,7 +98,9 @@
 5. Save `icp_id` and `icp_revision_id` with `qualified`, `unqualified` or `unclear`,
    reasoning and attributable evidence. Use actual saved signal/enrichment IDs;
    arbitrary IDs or unrelated entity evidence are not valid. Related Account
-   evidence can support a Lead only through a validated relationship. Do not
+   evidence can support a Lead only through a validated relationship; selection
+   does not create a permanent signal link. Saving a manual Sheet qualification
+   updates only that cell and preserves Source, workflow context and other cells. Do not
    invent a score when no defensible scoring rule exists.
 6. Read `plyne.qualification.get_result` in the same scope and verify the
    decision/evidence. Replacement requires `replace_existing=true` and the exact

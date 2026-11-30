@@ -4,7 +4,7 @@ description: Use Plyne to find and save Leads, Accounts and Sources, select sign
 metadata:
   author: Plyne
   requires: Requires an authenticated Plyne MCP connection with search_tools, describe_tool, plan_tool, execute_tool, and get_request.
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Use Plyne
@@ -34,7 +34,10 @@ contracts override illustrative examples. Do not infer IDs or supported inputs.
   alone does not produce evidence or start monitoring. If no compatible custom
   signal exists, propose its label, question, entity type and scope, ask the user,
   and create it only after approval. Do not silently use a broad category instead.
-- **Qualify:** read the user's ICP and exact revision, assess its criteria and
+- **Qualify:** start with `plyne.qualification.get_context` for the record and
+  intended Directory/Sheet cell, supplying the selected ICP when known. Read
+  existing candidates before buying research; select relevant evidence, then
+  use the user's ICP and exact revision, assess its criteria and
   persist a qualification decision linked to evidence. A detected signal is
   not automatically an ICP match. Insufficient evidence means `unclear`.
   If no suitable ICP exists, propose its criteria and ask before creating it.

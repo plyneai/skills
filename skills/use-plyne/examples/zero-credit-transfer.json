@@ -1,6 +1,6 @@
 {
   "scenario_id": "use-plyne-zero-credit-transfer",
-  "skill": "skill:use-plyne@1.0.0",
+  "skill": "skill:use-plyne@1.1.0",
   "environment": "local_only",
   "credit_budget": 0,
   "user_request": "Use supplied synthetic evidence only. Reuse the Account expansion signal definition, save needs_review evidence and Bremen enrichment, and save an unclear Directory qualification against the supplied ICP revision because the evidence is unreviewed. Do not fetch URLs, create a Sheet, run paid evaluation, schedule or send messages.",
