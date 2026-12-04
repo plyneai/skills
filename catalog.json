@@ -2,6 +2,115 @@
   "skills": [
     {
       "id": "use-plyne",
+      "version": "1.4.0",
+      "key": "skill:use-plyne@1.4.0",
+      "description": "Use Plyne to find and save Leads, Accounts and Sources, select signal definitions, research evidence, qualify against an ICP, enrich records and organize Sheets through authenticated MCP or the supported API. Use when turning a user goal into attributable Plyne records and decisions, including research-and-save and qualification workflows.",
+      "compatibility": "Requires an authenticated Plyne MCP connection with search_tools, describe_tool, plan_tool, execute_tool, and get_request, or the corresponding supported authenticated API operations.",
+      "content_sha256": "f6aa380ef9ff0d320e3516c07dea0b9b1ada6862004fe6efd058e7302c20ab17",
+      "uri": "plyne://skills/use-plyne/1.4.0/SKILL.md",
+      "package_uri": "plyne://skills/use-plyne/1.4.0/package.zip",
+      "latest": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "uri": "plyne://skills/use-plyne/1.4.0/SKILL.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "path": "examples/manual-result-lifecycle.json",
+          "uri": "plyne://skills/use-plyne/1.4.0/examples/manual-result-lifecycle.json",
+          "mime_type": "application/json"
+        },
+        {
+          "path": "examples/zero-credit-transfer.json",
+          "uri": "plyne://skills/use-plyne/1.4.0/examples/zero-credit-transfer.json",
+          "mime_type": "application/json"
+        },
+        {
+          "path": "references/qualification-and-signals.md",
+          "uri": "plyne://skills/use-plyne/1.4.0/references/qualification-and-signals.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "path": "references/result-lifecycle.md",
+          "uri": "plyne://skills/use-plyne/1.4.0/references/result-lifecycle.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "path": "references/saving-to-plyne.md",
+          "uri": "plyne://skills/use-plyne/1.4.0/references/saving-to-plyne.md",
+          "mime_type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "id": "use-plyne",
+      "version": "1.3.0",
+      "key": "skill:use-plyne@1.3.0",
+      "description": "Use Plyne to find and save Leads, Accounts and Sources, select signal definitions, research evidence, qualify against an ICP, enrich records and organize Sheets through MCP. Use when turning a user goal into attributable Plyne records and decisions, including research-and-save and qualification workflows.",
+      "compatibility": "Requires an authenticated Plyne MCP connection with search_tools, describe_tool, plan_tool, execute_tool, and get_request.",
+      "content_sha256": "26f6b34124780582b222838487e86e2fffbe7925532b416bd2eaa37bf7b4a5d7",
+      "uri": "plyne://skills/use-plyne/1.3.0/SKILL.md",
+      "package_uri": "plyne://skills/use-plyne/1.3.0/package.zip",
+      "latest": false,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "uri": "plyne://skills/use-plyne/1.3.0/SKILL.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "path": "examples/zero-credit-transfer.json",
+          "uri": "plyne://skills/use-plyne/1.3.0/examples/zero-credit-transfer.json",
+          "mime_type": "application/json"
+        },
+        {
+          "path": "references/qualification-and-signals.md",
+          "uri": "plyne://skills/use-plyne/1.3.0/references/qualification-and-signals.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "path": "references/saving-to-plyne.md",
+          "uri": "plyne://skills/use-plyne/1.3.0/references/saving-to-plyne.md",
+          "mime_type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "id": "use-plyne",
+      "version": "1.2.0",
+      "key": "skill:use-plyne@1.2.0",
+      "description": "Use Plyne to find and save Leads, Accounts and Sources, select signal definitions, research evidence, qualify against an ICP, enrich records and organize Sheets through MCP. Use when turning a user goal into attributable Plyne records and decisions, including research-and-save and qualification workflows.",
+      "compatibility": "Requires an authenticated Plyne MCP connection with search_tools, describe_tool, plan_tool, execute_tool, and get_request.",
+      "content_sha256": "a44ef2efba9cbe9b0df175f6ffbfdcb1aeabde437b3c59f102a717fb95a3bfe9",
+      "uri": "plyne://skills/use-plyne/1.2.0/SKILL.md",
+      "package_uri": "plyne://skills/use-plyne/1.2.0/package.zip",
+      "latest": false,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "uri": "plyne://skills/use-plyne/1.2.0/SKILL.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "path": "examples/zero-credit-transfer.json",
+          "uri": "plyne://skills/use-plyne/1.2.0/examples/zero-credit-transfer.json",
+          "mime_type": "application/json"
+        },
+        {
+          "path": "references/qualification-and-signals.md",
+          "uri": "plyne://skills/use-plyne/1.2.0/references/qualification-and-signals.md",
+          "mime_type": "text/markdown"
+        },
+        {
+          "path": "references/saving-to-plyne.md",
+          "uri": "plyne://skills/use-plyne/1.2.0/references/saving-to-plyne.md",
+          "mime_type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "id": "use-plyne",
       "version": "1.1.0",
       "key": "skill:use-plyne@1.1.0",
       "description": "Use Plyne to find and save Leads, Accounts and Sources, select signal definitions, research evidence, qualify against an ICP, enrich records and organize Sheets through MCP. Use when turning a user goal into attributable Plyne records and decisions, including research-and-save and qualification workflows.",
@@ -9,7 +118,7 @@
       "content_sha256": "c70f11c27e3ee85bbd8077dd3b9652b69bf3cee69e3d4bf20c7f0d6d183e9653",
       "uri": "plyne://skills/use-plyne/1.1.0/SKILL.md",
       "package_uri": "plyne://skills/use-plyne/1.1.0/package.zip",
-      "latest": true,
+      "latest": false,
       "files": [
         {
           "path": "SKILL.md",

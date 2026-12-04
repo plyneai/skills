@@ -1,0 +1,117 @@
+{
+  "scenario_id": "use-plyne-zero-credit-transfer",
+  "skill": "skill:use-plyne@1.1.0",
+  "environment": "local_only",
+  "credit_budget": 0,
+  "user_request": "Use supplied synthetic evidence only. Reuse the Account expansion signal definition, save needs_review evidence and Bremen enrichment, and save an unclear Directory qualification against the supplied ICP revision because the evidence is unreviewed. Do not fetch URLs, create a Sheet, run paid evaluation, schedule or send messages.",
+  "company": {
+    "name": "Plyne Skill Lab Instruments",
+    "domain": "use-plyne-test.example.com"
+  },
+  "source_url": "https://example.com/plyne-skill-test/assembly-line",
+  "evidence_text": "Synthetic fixture: on 2026-11-01, Plyne Skill Lab Instruments announced a second assembly line in Bremen.",
+  "steps": [
+    {
+      "operation": "plyne.directory.save_entities",
+      "key": "skill-company-account-v1",
+      "input": {
+        "entity_type": "account",
+        "rows": [
+          {
+            "name": "Plyne Skill Lab Instruments",
+            "domain": "use-plyne-test.example.com"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "plyne.signals.save",
+      "key": "skill-company-evidence-v1",
+      "input": {
+        "entity_type": "account",
+        "entity_id": "$account_id",
+        "signals": [
+          {
+            "signal_type": "custom",
+            "status": "needs_review",
+            "source_url": "https://example.com/plyne-skill-test/assembly-line",
+            "source_label": "Supplied synthetic fixture",
+            "title": "Synthetic assembly-line announcement",
+            "summary": "Synthetic fixture describes an assembly-line expansion in Bremen.",
+            "evidence_text": "Synthetic fixture: on 2026-11-01, Plyne Skill Lab Instruments announced a second assembly line in Bremen.",
+            "event_date": "2026-11-01",
+            "structured_data": {
+              "synthetic": true,
+              "skill_id": "use-plyne",
+              "skill_version": "1.0.0",
+              "city": "Bremen"
+            },
+            "references": [
+              {
+                "url": "https://example.com/plyne-skill-test/assembly-line",
+                "snippet": "Synthetic fixture: on 2026-11-01, Plyne Skill Lab Instruments announced a second assembly line in Bremen."
+              }
+            ],
+            "signal_definition_id": "local-expansion"
+          }
+        ]
+      }
+    },
+    {
+      "operation": "plyne.enrichment.create_definition",
+      "key": "skill-company-definition-v1",
+      "input": {
+        "entity_type": "account",
+        "label": "Synthetic expansion city",
+        "instruction": "Record the city stated in the supplied expansion evidence.",
+        "variant": "short_text"
+      }
+    },
+    {
+      "operation": "plyne.enrichment.save_results",
+      "key": "skill-company-value-v1",
+      "input": {
+        "entity_type": "account",
+        "entity_id": "$account_id",
+        "results": [
+          {
+            "enrichment_definition_id": "$definition_id",
+            "value": "Bremen",
+            "reasoning": "The supplied synthetic announcement explicitly names Bremen.",
+            "references": [
+              {
+                "url": "https://example.com/plyne-skill-test/assembly-line",
+                "snippet": "Synthetic fixture: on 2026-11-01, Plyne Skill Lab Instruments announced a second assembly line in Bremen."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "operation": "plyne.qualification.save_result",
+      "key": "skill-company-qualification-v1",
+      "input": {
+        "entity_type": "account",
+        "entity_id": "$account_id",
+        "icp_id": "d4o1o9crk0v70j5g0000",
+        "icp_revision_id": "d4o1o9crk0v70j5g000g",
+        "status": "unclear",
+        "reasoning": "The supplied synthetic expansion evidence names Bremen but remains unreviewed; it does not establish verified ICP fit.",
+        "signal_ids": [
+          "$signal_id"
+        ],
+        "enrichment_ids": [
+          "$enrichment_id"
+        ]
+      }
+    }
+  ],
+  "local_fixture": {
+    "signal_definition_id": "local-expansion",
+    "signal_question": "Has the company expanded its manufacturing capacity?",
+    "icp_id": "d4o1o9crk0v70j5g0000",
+    "icp_revision_id": "d4o1o9crk0v70j5g000g",
+    "criterion": "Operates manufacturing capacity in Bremen"
+  }
+}

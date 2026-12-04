@@ -1,10 +1,10 @@
 ---
 name: use-plyne
-description: Use Plyne to find and save Leads, Accounts and Sources, select signal definitions, research evidence, qualify against an ICP, enrich records and organize Sheets through MCP. Use when turning a user goal into attributable Plyne records and decisions, including research-and-save and qualification workflows.
+description: Use Plyne to find and save Leads, Accounts and Sources, select signal definitions, research evidence, qualify against an ICP, enrich records and organize Sheets through authenticated MCP or the supported API. Use when turning a user goal into attributable Plyne records and decisions, including research-and-save and qualification workflows.
 metadata:
   author: Plyne
-  requires: Requires an authenticated Plyne MCP connection with search_tools, describe_tool, plan_tool, execute_tool, and get_request.
-  version: "1.1.0"
+  requires: Requires an authenticated Plyne MCP connection with search_tools, describe_tool, plan_tool, execute_tool, and get_request, or the corresponding supported authenticated API operations.
+  version: "1.4.0"
 ---
 
 # Use Plyne
@@ -13,6 +13,9 @@ Translate the user's intended outcome into the right Plyne records and decisions
 **Creating a Sheet is not completion** when the user asked to select signals,
 qualify entities or save findings. A Sheet organizes membership; identity,
 signal evidence, enrichment and qualification are distinct persisted results.
+Saved decisions and computed values have an execution owner; source occurrences
+are optional evidence context. Use returned result IDs for replacement and
+read-back, rather than assuming a save creates a source occurrence.
 
 ## Establish context
 
@@ -22,6 +25,19 @@ Reuse existing identities after checking stable identifiers; a similar name alon
 is insufficient. Discover operations with `search_tools` and read their current
 schemas, prices, availability and effects with `describe_tool`. These live
 contracts override illustrative examples. Do not infer IDs or supported inputs.
+
+## Choose the read surface
+
+Signals is a dated **event feed**: `plyne.signals.list` can show several events
+for one subject and definition. It is not a list of current qualified Accounts.
+Directory searches select current entity state and qualification eligibility.
+Use supported record detail and `qualification.get_context`/`get_result` reads
+for the relevant rationale; do not assume a search response contains every UI
+Why now? or Why fits field. A record's signal/history APIs answer which saved
+events belong or relate to that record. Read [Result lifecycle and attribution](references/result-lifecycle.md)
+before interpreting current state, editing or deleting a result. The feed defaults
+to 20 newest events with cursor pagination; omitted counts are not zero. Do not switch
+surfaces merely to obtain a more favorable status or count.
 
 ## Route by outcome
 
@@ -46,7 +62,8 @@ contracts override illustrative examples. Do not infer IDs or supported inputs.
   reasoning and references; a narrative answer is not a saved enrichment value.
 - **Organize a Sheet:** reuse/create the intended Sheet and add membership when
   requested. Save results in the intended Directory or Sheet scope and read them
-  back there; do not silently substitute one scope for the other.
+  back there. A Sheet-linked ICP decision is also eligible for Directory;
+  adding Sheet provenance does not create a different qualification scope.
 
 Before mutations read [Saving to Plyne](references/saving-to-plyne.md).
 For signal selection or qualification also read
@@ -95,6 +112,15 @@ results afterwards.
 Keep a stable idempotency key for identical operation/input. Recover uncertain
 writes with `get_request` before retrying; reuse IDs returned by successful writes.
 Check existing results before replacing them and use the exact expected result ID.
+For update/delete, first read the underlying saved result's ID and exact version
+from its supported result read; a feed row, Directory occurrence or displayed
+employer relationship is not interchangeable with the owned result. Ownership
+and manual/managed provenance are assigned by the server, not by caller fields.
+Managed/canonical outputs are protected. Deletion is soft deletion, has no
+restore operation, and preserves frozen historical citations. If MCP requires
+human approval, wait for that exact approval; do not retry through the API or
+another operation to bypass it. The API is otherwise a supported transport with
+its normal authorization, version and idempotency requirements.
 Read back identity, signal definition linkage, evidence, typed values and ICP
 qualification in their intended scope. Check criterion outcomes and uncertainty,
 not only receipt success. Report what was saved, IDs, evidence links, unresolved

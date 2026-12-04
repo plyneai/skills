@@ -19,8 +19,16 @@ the described Source contract instead of inventing an Account association.
 
 Directory summarizes the entity. A Sheet organizes membership and independently
 scoped cells. Qualification detail records the evidence used for that decision.
-Do not treat these three views as interchangeable. Saving a manual qualification
-cell preserves the Sheet row's source and workflow outputs.
+A Sheet-linked ICP decision is eligible for Directory under the same authority
+rules as a standalone save. Sheet cells retain their own run result and history;
+a newer Directory decision does not silently rewrite older cells. Saving a
+manual qualification preserves the Sheet row's source and workflow outputs.
+
+The backend assigns execution ownership for saved decisions and computed values;
+do not invent an execution ID or a result-to-Sheet field. Verify completion with
+the save receipt and result read-back in the requested scope. Directory list rows
+refresh asynchronously, so temporary list absence alone is not a failed save or
+permission to repeat the write. Use the original request key to resolve ambiguity.
 
 A research **Source** is a URL-identified subject; a citation/reference URL is
 proof for a finding; row provenance describes where a record or result came
@@ -43,8 +51,10 @@ An evidence status is separate from an ICP qualification. Preserve uncertainty;
 reviewed evidence establishes the finding, not that the Account is ICP qualified.
 Never fabricate event dates, citations, quotations, scores or qualifications.
 
-Read back with `plyne.signals.list` filtered by the returned Account ID, or
-`plyne.accounts.get_signals`. Repeating an identical evidence save can return an
+Read back with the matching record signal/history API, such as
+`plyne.accounts.get_signals`, using the returned Account ID. `plyne.signals.list`
+is an event feed and can contain multiple events per definition; its totals
+do not establish current Directory qualification. Repeating an identical evidence save can return an
 existing record unchanged; use `plyne.signals.update` for an intended edit.
 
 ## Enrichment
@@ -71,3 +81,10 @@ retry an overwrite. Preserve existing history and provenance.
 
 Store skill ID/version in the research audit context. The local scenario adds
 these to signal `structured_data`; they are not invented top-level API fields.
+
+## Changes and deletion
+
+Read [Result lifecycle and attribution](result-lifecycle.md) before editing or
+deleting. Use exact saved IDs and returned versions. Missing ownership or a
+managed result is a protected boundary, not a reason to invent provenance or
+choose another transport. MCP and supported API paths share domain protections.

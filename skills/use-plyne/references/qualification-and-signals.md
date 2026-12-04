@@ -13,7 +13,7 @@
    candidates fit differently, ask which question they intend. Never silently
    substitute an unrelated definition or a generic category.
    After approval, inspect `plyne.signals.create_definition`; choose a valid icon
-   from `plyne.signals.icons` when required and save the approved configuration.
+   from the `signal.icons` catalog through `plyne.catalogs.search_catalog` when required and save the approved configuration.
    Use its returned ID when saving evidence. Creating the definition configures
    a disabled question; it does not run research or add targets.
 3. Acquire or assess evidence for the subject and requested time window. A
@@ -24,8 +24,11 @@
    for unreviewed evidence; `detected` only when reviewed evidence establishes
    the finding. `not_detected` requires an adequate search scope, not a failed
    request. Preserve uncertainty and synthetic labels.
-5. Read `plyne.signals.list` in the same entity/Sheet scope and check the selected
-   definition and evidence. Save/update findings, not merely a list of URLs.
+5. Read `plyne.signals.list` using the returned subject and selected definition
+   filters, or the actual record signal/history API. The event feed has no
+   `sheet_id` filter; use described record history `sheet_ids` filters when Sheet
+   attribution matters. Check the saved definition and evidence. Save/update
+   findings, not merely a list of URLs.
 
 ## Qualify against the intended ICP
 
@@ -52,10 +55,26 @@ Needs review; an applicable unqualified Account means Not qualified. Preserve
 the personal assessment and report the combined readiness separately. Use saved
 context first; do not invent a relationship or start unapproved paid work.
 
-Native Lead Signals workflow decisions remain usable even when written through
-a Sheet. A separately saved manual Sheet answer belongs only to its cell and
-must not be reported as the Directory decision or as a signal. Read back the
-chosen scope's actual decision, score, reasoning and evidence together.
+Both native Lead Signals and saved manual ICP decisions remain eligible for
+Directory when produced through a Sheet. A Sheet records the cell/run result;
+Directory selects the current entity decision using the shared authority rules.
+A later decision can therefore differ from an older Sheet cell without changing
+that cell or its history. Read back each view's actual decision, score, reasoning
+and evidence together. Never treat a qualification as a signal. Do not supply
+resultScope; Sheet provenance is not a decision eligibility rule.
+
+A saved qualification is identified by its qualification ID and owning execution,
+not by a source occurrence. A successful standalone save may have no occurrence
+ID; do not create a signal or source just to fill one. API evaluation IDs identify
+qualification results; finding IDs continue to identify source occurrences.
+Keep returned IDs in their described fields and restart evaluation pagination if
+the service rejects an older cursor.
+
+Company-only criterion outcomes may be recorded as a separate Account assessment.
+Use the Lead decision's exact recorded Account assessment reference when explaining
+that decision. Do not substitute the Account's latest assessment or copy the
+person's verdict/score onto the company. Reassessment and source retirement do
+not rewrite the older decision's frozen evidence.
 
 Select evidence for the actual criteria. A company's signal stays on that
 company. To use current employer evidence in a Lead decision, pass the selected
@@ -100,7 +119,8 @@ onto the person. A decision's evidence is not a new personal signal.
    arbitrary IDs or unrelated entity evidence are not valid. Related Account
    evidence can support a Lead only through a validated relationship; selection
    does not create a permanent signal link. Saving a manual Sheet qualification
-   updates only that cell and preserves Source, workflow context and other cells. Do not
+   updates that cell and is also eligible for Directory. It preserves Source,
+   workflow context and other cells. Do not
    invent a score when no defensible scoring rule exists.
 6. Read `plyne.qualification.get_result` in the same scope and verify the
    decision/evidence. Replacement requires `replace_existing=true` and the exact
@@ -116,3 +136,12 @@ attributable decision for ICP X's revision (including `unclear` where necessary)
 A Sheet is optional organization of those records, not a substitute for these
 results. Sending results to Plyne means saving them; sending outreach is a
 separate action and is not implied.
+
+## Current decisions and historical events
+
+An event feed row proves a recorded event, not current fit. Directory searches
+select current qualification and featured evidence; record signal/history APIs
+show event evidence. Previous frozen decisions keep their saved evidence even
+when live manual evidence is later edited or soft-deleted. Deleting a current
+decision does not promote an older decision; deleting one event leaves other
+distinct live events intact. See [Result lifecycle](result-lifecycle.md).

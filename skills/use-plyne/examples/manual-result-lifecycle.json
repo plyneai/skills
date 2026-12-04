@@ -1,0 +1,24 @@
+{
+  "scenario_id": "use-plyne-manual-result-lifecycle",
+  "skill": "skill:use-plyne@1.4.0",
+  "environment": "local_only",
+  "synthetic": true,
+  "user_request": "Delete these three already-read manual results in the confirmed organization, preserving records, Sheet memberships and historical citations.",
+  "preconditions": [
+    "Each result read returned its own exact result ID and version in the intended scope.",
+    "Server provenance is manual and the operation reports the result eligible; foreign, workflow and canonical outputs are excluded.",
+    "The exact MCP approval has been granted before execution, or this is a normally authorized supported API request without an outstanding MCP approval challenge.",
+    "Use a separate stable idempotency key per operation/input. These are schema examples, not permission to execute."
+  ],
+  "steps": [
+    {"operation":"plyne.signals.delete","key":"synthetic-delete-signal-v1","input":{"signal_id":"$saved_signal_id","expected_updated_at":"2026-12-04T12:00:00.000001Z"}},
+    {"operation":"plyne.enrichment.delete_result","key":"synthetic-delete-enrichment-v1","input":{"result_id":"$saved_enrichment_id","expected_updated_at":"2026-12-04T12:00:00.000002Z"}},
+    {"operation":"plyne.qualification.delete_result","key":"synthetic-delete-qualification-v1","input":{"result_id":"$saved_qualification_id","expected_updated_at":"2026-12-04T12:00:00.000003Z"}}
+  ],
+  "verify": [
+    "Read current results in the same scope and inspect receipts; do not infer success from a Directory projection alone.",
+    "Deleted current enrichment/qualification values remain empty; older values do not become current. Other distinct live signal events remain visible.",
+    "Previously frozen citations stay attributable to their historical decision.",
+    "No restore, entity delete, Sheet removal, provider acquisition or workflow activation is implied."
+  ]
+}
